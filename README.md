@@ -10,6 +10,8 @@ problematicke sloupce jsou tyto, jelikoz maji spatne datove typy:
  spatne datove typy u typu, ktere maji bit cislo jsem pouzil for cyklus, a zmenil jsem jejich typ na cislo
  na timestamp jsem pouzil pd.to_datetime
 
- na upraveni zapornych hodnot jsem pomoci df.loc zmenil to, ze kdyz je hodnota mene nez 0, tak se to rovna None
+ na upraveni zapornych hodnot jsem pomoci df.loc zmenil to, ze kdyz je hodnota < 0 = None
  stejne jsem udelal pro angle_deg, ale > 90 = None
+
+ na doplnovani hodnot jsem udelal for cyklus, ktery prochazi vzechny sloupce. ciselne sloupce kde jsou chybejici hodnoty to vyplni medianem a do textovych sloupcu to da (mode()[0]), coz je nejcastejsi hodnota ve sloupci
 

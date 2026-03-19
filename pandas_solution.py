@@ -19,4 +19,10 @@ df.loc[df["lamp_distance_cm"] < 0, "lamp_distance_cm"] = None
 df.loc[df["power_w"] < 0, "power_w"] = None
 df.loc[df["angle_deg"] > 90, "angle_deg"] = None
 
+for col in df.columns:
+    if df[col].dtype in ["float64", "int64"]:
+        df[col].fillna(df[col].median, inplace=True)
+    else:
+        df[col].fillna(df[col].mode()[0], inplace=True)
+
 df = df.drop_duplicates()
